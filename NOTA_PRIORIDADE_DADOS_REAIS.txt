@@ -1,0 +1,13 @@
+Geo Analytics — ajuste de prioridade com dados reais
+
+Alterações desta versão:
+1. O modo publicação não cria acidentes fictícios quando a PRF ou base municipal não retorna dados georreferenciados.
+2. Se não houver base real de acidentes, o índice de prioridade passa a ser calculado por triagem energética/cadastral e contexto territorial, usando apenas dados reais de ativos e parâmetros declarados.
+3. A aba Upload/Ingestão agora permite importar uma base municipal real de acidentes/sinistros com latitude/longitude e usá-la na modelagem.
+4. O dashboard exibe aviso metodológico quando a prioridade não usa acidentes reais.
+5. As sugestões técnicas foram ajustadas para diferenciar segurança viária, eficiência energética, mobilidade e cadastro urbano.
+
+Uso recomendado:
+- Para prova de arquitetura: execute OSM + IBGE + ANEEL e gere tabelas.
+- Para prova de segurança viária real: importe CSV/XLSX municipal/SMTT/BAT com coordenadas na aba Upload/Ingestão como acidentes/sinistros reais.
+- Depois gere novamente as tabelas analíticas.

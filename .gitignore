@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+.env
+*.db
+*.db-shm
+*.db-wal
+exports/*.xlsx
+exports/*.csv
+exports/*.parquet
+!exports/.gitkeep
+data/*.db

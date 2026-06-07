@@ -1,0 +1,18 @@
+Geo Analytics - Correção de coleta com mais dados reais
+
+A exportação anterior mostrava poucos dados porque:
+1) OpenStreetMap/Overpass retornava HTTP 406 e o app entrava no fallback demonstrativo de 5 ativos.
+2) A PRF mudará/organiza links no portal gov.br com o ano no texto do hyperlink, não dentro da URL; por isso a descoberta automática falhava e usava fallback de 19 acidentes.
+3) A ANEEL estava como premissa tarifária local, por isso aparece 1 linha; isso é esperado para a simulação energética.
+
+Correções aplicadas:
+- Overpass agora usa POST, User-Agent e múltiplos endpoints alternativos.
+- Consulta OSM ampliada para semáforos, iluminação pública, pontos de ônibus e mobiliário urbano.
+- PRF agora localiza links por texto/contexto do portal e suporta Google Drive público.
+- As fontes com fallback continuam identificadas como fallback, para não misturar dado demonstrativo com dado real.
+
+Depois de abrir esta versão:
+1. ETL e APIs > Executar APIs ativas.
+2. Gerar tabelas analíticas.
+3. IA e Sugestões > Analisar bases e sugerir/processar dados.
+4. Dashboard.

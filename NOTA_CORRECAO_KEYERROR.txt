@@ -1,0 +1,18 @@
+Correção aplicada nesta versão
+============================
+
+Erro corrigido:
+KeyError: "['validacao_geografica'] not in index"
+
+Causa:
+Quando o modo publicação estava ativo e alguma fonte real não retornava dados no recorte escolhido, o DataFrame podia chegar vazio ou sem as colunas de auditoria geográfica. A etapa de geração do cenário energético tentava selecionar a coluna validacao_geografica antes de garantir o schema.
+
+Correção:
+1. A função build_analytic_tables agora garante colunas de auditoria geográfica mesmo quando não há ativos reais.
+2. A tabela fato_acidentes agora é criada com schema fixo mesmo quando a base real da PRF não está disponível.
+3. A tabela fato_intervencoes_sugeridas agora mantém schema fixo mesmo quando não há ativos no recorte.
+4. O pipeline não usa fallback demonstrativo quando o modo publicação estiver ativo; ele apenas registra ausência de base real de forma auditável.
+
+Teste executado:
+- Build analítico com banco vazio e modo publicação ativo: OK.
+- Build analítico com um ativo real sem validacao_geografica prévia: OK.
